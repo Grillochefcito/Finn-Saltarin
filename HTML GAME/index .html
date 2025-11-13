@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8"> <!-- Codificación de caracteres -->
+    <meta name="viewport" content="width=480, initial-scale=1.0"> <!-- Escala para móviles -->
+    <title>Fin Saltarín</title> <!-- Título de la pestaña -->
+    <style>
+        body  {
+            margin: 0; /* Sin márgenes */
+            background-color: rgb(0, 195, 255); /* Fondo azul */
+            min-height: 100vh; /* Altura mínima de la ventana */
+            display: flex; /* Flexbox para centrar */
+            flex-direction: column; /* Columnas */
+            align-items: center; /* Centrado horizontal */
+        }
+        #inicio {
+            position: absolute; /* Ocupa toda la pantalla */
+            inset: 0; /* Top, right, bottom, left = 0 */
+            background: rgba(0,0,0,0.7); /* Fondo semitransparente */
+            display: flex; /* Flexbox para centrar */
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            z-index: 100; /* Encima de todo */
+        }
+        #inicio-bg {
+            position: absolute; /* Imagen de fondo de inicio */
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            object-fit: cover; /* Cubre todo el div */
+            opacity: 0.25; /* Transparente */
+            z-index: 1; /* Detrás del contenido */
+        }
+        #inicio-content {
+            position: relative; /* Encima del fondo */
+            z-index: 2;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+        #inicio h1 {
+            color: #fff; /* Texto blanco */
+            font-size: 3em; /* Grande */
+            margin-bottom: 30px; /* Espacio abajo */
+        }
+        #inicio button {
+            font-size: 1.5em;
+            padding: 10px 40px;
+            border: none;
+            border-radius: 10px;
+            background: #4caf50; /* Verde */
+            color: #fff;
+            cursor: pointer;
+        }
+        #inicio button:hover {
+            background: #388e3c; /* Verde oscuro al pasar el mouse */
+        }
+        #game-container {
+            width: 480px; /* Tamaño del canvas del juego */
+            height: 360px;
+            margin: 40px auto 0 auto; /* Centrado y espacio arriba */
+            box-shadow: 0 0 20px #0008; /* Sombra */
+            background: #222; /* Fondo oscuro */
+            border-radius: 12px; /* Bordes redondeados */
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        #botones-juego {
+            display: flex; /* Flexbox para los botones */
+            justify-content: center;
+            gap: 20px; /* Espacio entre botones */
+            margin-top: 10px;
+        }
+        #botones-juego button {
+            font-size: 1em;
+            padding: 8px 24px;
+            border: none; /* Quita el borde */
+            border-radius: 8px;
+            background: #2196f3; /* Azul */
+            color: #fff;
+            cursor: pointer;
+            margin: 0; /* Elimina márgenes extra */
+            box-shadow: none; /* Sin sombra extra */
+        }
+        #botones-juego button:hover {
+            background: #1565c0; /* Azul oscuro al pasar el mouse */
+        }
+    </style>
+</head>
+<body>
+    <!-- Pantalla de inicio con fondo y contenido -->
+    <div id="inicio">
+        <img id="inicio-bg" src="assets/finn saltarin.png" alt="Fondo Finn Saltarín"> <!-- Imagen de fondo -->
+        <div id="inicio-content">
+            <h1>Fin Saltarín</h1> <!-- Título del juego -->
+            <button id="btn-jugar">Jugar</button> <!-- Botón para iniciar el juego -->
+        </div>
+    </div>
+    <!-- Contenedor donde aparecerá el juego -->
+    <div id="game-container"></div>
+    <!-- Botones de control del juego -->
+    <div id="botones-juego" style="display:none;">
+        <button id="btn-volver" style="margin:20px auto; font-size:1.2em; padding:10px 30px; border-radius:8px; background:#2196f3; color:#fff; border:none; cursor:pointer;" onclick="location.reload()">Volver al título</button>
+        <button id="btn-reiniciar" style="display:none; margin:20px auto; font-size:1.2em; padding:10px 30px; border-radius:8px; background:#2196f3; color:#fff; border:none; cursor:pointer;" onclick="reiniciarNivel()">Reiniciar</button>
+    </div>
+    <script>
+        // Mostrar juego y botones al iniciar
+        document.getElementById('btn-jugar').onclick = function() {
+            document.getElementById('inicio').style.display = 'none'; // Oculta la pantalla de inicio
+            document.getElementById('botones-juego').style.display = 'flex'; // Muestra los botones del juego
+            
+            cargarJuego(); // Carga Phaser y el juego
+        };
+        // Reiniciar solo el nivel
+        function reiniciarNivel() {
+            if (window.game && window.game.scene && window.game.scene.scenes[0]) {
+                window.game.scene.scenes[0].scene.restart(); // Reinicia la escena de Phaser
+            } else {
+                location.reload(); // Si falla, recarga la página
+            }
+        }
+        // Cargar Phaser y el juego solo una vez
+        function cargarJuego() {
+            let phaserScript = document.createElement('script'); // Crea el script de Phaser
+            phaserScript.src = "src/phaser.min.js"; // Ruta a Phaser
+            phaserScript.onload = function() {
+                let gameScript = document.createElement('script'); // Crea el script del juego
+                gameScript.src = "src/script.js"; // Ruta a tu script
+                document.body.appendChild(gameScript); // Lo agrega al body
+            };
+            document.body.appendChild(phaserScript); // Agrega Phaser al body
+        }
+    </script>
+</body>
+</html>
